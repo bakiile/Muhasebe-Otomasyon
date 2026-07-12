@@ -121,6 +121,12 @@
     <Compile Include="Modul_Banka\ParaTransferi.Designer.cs">
       <DependentUpon>ParaTransferi.cs</DependentUpon>
     </Compile>
+    <Compile Include="Modul_Cari\CariHareketleri.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modul_Cari\CariHareketleri.Designer.cs">
+      <DependentUpon>CariHareketleri.cs</DependentUpon>
+    </Compile>
     <Compile Include="Modul_Cari\CariGruplari.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -139,8 +145,11 @@
     <Compile Include="Modul_Cari\CariListesi.Designer.cs">
       <DependentUpon>CariListesi.cs</DependentUpon>
     </Compile>
+    <Compile Include="Fonksiyonlar\ConnectionHelper.cs" />
+    <Compile Include="Fonksiyonlar\DbContextFactory.cs" />
     <Compile Include="Fonksiyonlar\FormYonetici.cs" />
     <Compile Include="Fonksiyonlar\Mesajlar.cs" />
+    <Compile Include="Fonksiyonlar\PasswordHelper.cs" />
     <Compile Include="Fonksiyonlar\StokDatabase.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -238,6 +247,12 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Modul_Stok\StokHareketleri.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Modul_Stok\StokHareketleri.Designer.cs">
+      <DependentUpon>StokHareketleri.cs</DependentUpon>
+    </Compile>
     <Compile Include="Modul_Stok\StokGruplari.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -279,6 +294,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Modul_Banka\ParaTransferi.resx">
       <DependentUpon>ParaTransferi.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Modul_Cari\CariHareketleri.resx">
+      <DependentUpon>CariHareketleri.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Modul_Cari\CariGruplari.resx">
       <DependentUpon>CariGruplari.cs</DependentUpon>
@@ -345,6 +363,9 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
+    <EmbeddedResource Include="Modul_Stok\StokHareketleri.resx">
+      <DependentUpon>StokHareketleri.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Modul_Stok\StokGruplari.resx">
       <DependentUpon>StokGruplari.cs</DependentUpon>
     </EmbeddedResource>

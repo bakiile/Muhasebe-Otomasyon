@@ -69,7 +69,7 @@ namespace Otomasyon
 
         private void NavBtn_StokHareketleri_LinkClicked(object sender, DevExpress.XtraNavBar.NavBarLinkEventArgs e)
         {
-
+            formRouter.StokHareketleriAc();
         }
 
         #endregion
@@ -107,6 +107,7 @@ namespace Otomasyon
 
         private void NavBtn_CariHareketleri_LinkClicked(object sender, DevExpress.XtraNavBar.NavBarLinkEventArgs e)
         {
+            formRouter.CariHareketleriAc();
         }
         #endregion
 

@@ -13,7 +13,7 @@ namespace Otomasyon.Modul_Fatura
 {
     public partial class frm_FaturaListesi : DevExpress.XtraEditors.XtraForm
     {
-        Fonksiyonlar.StokDatabaseDataContext db = new Fonksiyonlar.StokDatabaseDataContext();
+        Fonksiyonlar.StokDatabaseDataContext db = Fonksiyonlar.DbContextFactory.Create();
         Fonksiyonlar.FormYonetici formRouter = new Fonksiyonlar.FormYonetici();
         bool Secim = false;
         public frm_FaturaListesi(bool secim)

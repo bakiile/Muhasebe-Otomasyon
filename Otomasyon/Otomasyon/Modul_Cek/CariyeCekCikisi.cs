@@ -13,7 +13,7 @@ namespace Otomasyon.Modul_Cek
 {
     public partial class frm_CariyeCekCikisi : DevExpress.XtraEditors.XtraForm
     {
-        Fonksiyonlar.StokDatabaseDataContext db = new Fonksiyonlar.StokDatabaseDataContext();
+        Fonksiyonlar.StokDatabaseDataContext db = Fonksiyonlar.DbContextFactory.Create();
         Fonksiyonlar.FormYonetici formRouter = new Fonksiyonlar.FormYonetici();
         int CariID = -1;
         int CekID = -1;

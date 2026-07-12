@@ -13,7 +13,7 @@ namespace Otomasyon.BankaModul
 {
     public partial class frm_BankaListesi : DevExpress.XtraEditors.XtraForm
     {
-        Fonksiyonlar.StokDatabaseDataContext db = new Fonksiyonlar.StokDatabaseDataContext();
+        Fonksiyonlar.StokDatabaseDataContext db = Fonksiyonlar.DbContextFactory.Create();
         public bool secim = false;
         int secimID = -1;
 

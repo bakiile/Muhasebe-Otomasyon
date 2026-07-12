@@ -13,7 +13,7 @@ namespace Otomasyon.KasaModul
 {
     public partial class frm_KasaListesi : DevExpress.XtraEditors.XtraForm
     {
-        Fonksiyonlar.StokDatabaseDataContext db = new Fonksiyonlar.StokDatabaseDataContext();
+        Fonksiyonlar.StokDatabaseDataContext db = Fonksiyonlar.DbContextFactory.Create();
         public bool Secim = false;
         public frm_KasaListesi()
         {
