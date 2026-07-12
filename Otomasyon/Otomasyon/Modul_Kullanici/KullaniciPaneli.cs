@@ -13,7 +13,7 @@ namespace Otomasyon.Modul_Kullanici
 {
     public partial class frm_KullaniciPaneli : DevExpress.XtraEditors.XtraForm
     {
-        Fonksiyonlar.StokDatabaseDataContext db = new Fonksiyonlar.StokDatabaseDataContext();
+        Fonksiyonlar.StokDatabaseDataContext db = Fonksiyonlar.DbContextFactory.Create();
         bool ac = false;
         int KullaniciID = -1;
         public frm_KullaniciPaneli(int ID, bool AC)
@@ -47,7 +47,7 @@ namespace Otomasyon.Modul_Kullanici
         {
             try
             {
-                if (txt_Sifre.Text.Trim() == txt_SifreTekrar.Text.Trim())
+                if (txt_Sifre.Text.Trim() == txt_SifreTekrar.Text.Trim() || (ac && string.IsNullOrWhiteSpace(txt_Sifre.Text)))
                 {
                     if (txt_Isim.Text == "")
                     {
@@ -64,9 +64,14 @@ namespace Otomasyon.Modul_Kullanici
                         Fonksiyonlar.Mesajlar.MesajGoster("Kullanıcı adı boş bırakılamaz");
                         return;
                     }
-                    else if (txt_Sifre.Text == "")
+                    else if (!ac && txt_Sifre.Text == "")
                     {
                         Fonksiyonlar.Mesajlar.MesajGoster("Şifre boş bırakılamaz");
+                        return;
+                    }
+                    else if (txt_Sifre.Text != "" && txt_Sifre.Text.Trim() != txt_SifreTekrar.Text.Trim())
+                    {
+                        Fonksiyonlar.Mesajlar.MesajGoster("Şifreler aynı değil!");
                         return;
                     }
 
@@ -90,7 +95,8 @@ namespace Otomasyon.Modul_Kullanici
                             if (rBtn_Pasif.Checked) Kullanici.AKTIF = false;
                             Kullanici.ISIM = txt_Isim.Text;
                             Kullanici.SOYISIM = txt_Soyisim.Text;
-                            Kullanici.SIFRE = txt_Sifre.Text;
+                            if (!ac || !string.IsNullOrWhiteSpace(txt_Sifre.Text))
+                                Kullanici.SIFRE = Fonksiyonlar.PasswordHelper.HashPassword(txt_Sifre.Text.Trim());
                             Kullanici.KULLANICIADI = txt_KullaniciAdi.Text;
                             Kullanici.KODU = txt_KullaniciTuru.Text;
                             if (ac) Kullanici.EDITDATE = DateTime.Now;
@@ -112,14 +118,11 @@ namespace Otomasyon.Modul_Kullanici
                 {
                     Fonksiyonlar.Mesajlar.MesajGoster("Şifreler aynı değil!");
                 }
-
-
             }
             catch (Exception err)
             {
                 Fonksiyonlar.Mesajlar.HataMesaj(err);
             }
-            
         }
 
         void Temizle()
@@ -144,8 +147,8 @@ namespace Otomasyon.Modul_Kullanici
                 txt_Isim.Text = kullanici.ISIM;
                 txt_Soyisim.Text = kullanici.SOYISIM;
                 txt_KullaniciAdi.Text = kullanici.KULLANICIADI;
-                txt_Sifre.Text = kullanici.SIFRE;
-                txt_SifreTekrar.Text = kullanici.SIFRE;
+                txt_Sifre.Text = "";
+                txt_SifreTekrar.Text = "";
                 if (kullanici.KODU == "Normal") txt_KullaniciTuru.SelectedIndex = 1;
                 if (kullanici.KODU == "Yönetici") txt_KullaniciTuru.SelectedIndex = 0;
                 if (kullanici.AKTIF.Value) rBtn_Aktif.Checked = true;

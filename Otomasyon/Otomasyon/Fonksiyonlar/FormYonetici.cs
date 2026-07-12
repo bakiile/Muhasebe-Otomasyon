@@ -38,6 +38,13 @@ namespace Otomasyon.Fonksiyonlar
             form.ShowDialog();
         }
 
+        public void StokHareketleriAc()
+        {
+            StokModul.frm_StokHareketleri form = new StokModul.frm_StokHareketleri();
+            form.MdiParent = frm_Anasayfa.ActiveForm;
+            form.Show();
+        }
+
         public void CariGrupListesiAc(bool secim)
         {
             CariModul.frm_CariGruplari form = new CariModul.frm_CariGruplari();
@@ -64,6 +71,13 @@ namespace Otomasyon.Fonksiyonlar
             {
                 form.ShowDialog();
             }
+        }
+
+        public void CariHareketleriAc()
+        {
+            CariModul.frm_CariHareketleri form = new CariModul.frm_CariHareketleri();
+            form.MdiParent = frm_Anasayfa.ActiveForm;
+            form.Show();
         }
 
         public void BankaKartiAc()

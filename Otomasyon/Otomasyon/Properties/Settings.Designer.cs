@@ -119,11 +119,22 @@ namespace Otomasyon.Properties {
             }
         }
         
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string CustomConnectionString {
+            get {
+                return ((string)(this["CustomConnectionString"]));
+            }
+            set {
+                this["CustomConnectionString"] = value;
+            }
+        }
+        
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.ConnectionString)]
-        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=DESKTOP-SDVHSF8\\SQLEXPRESS;Initial Catalog=DbStok;Integrated Security" +
-            "=True")]
+        [global::System.Configuration.DefaultSettingValueAttribute("Data Source=localhost\\SQLEXPRESS;Initial Catalog=DbStok;Integrated Security=True")]
         public string DbStokConnectionString {
             get {
                 return ((string)(this["DbStokConnectionString"]));

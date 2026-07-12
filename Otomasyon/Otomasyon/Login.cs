@@ -13,7 +13,7 @@ namespace Otomasyon
 {
     public partial class frm_Login : DevExpress.XtraEditors.XtraForm
     {
-        Fonksiyonlar.StokDatabaseDataContext db = new Fonksiyonlar.StokDatabaseDataContext();
+        Fonksiyonlar.StokDatabaseDataContext db = Fonksiyonlar.DbContextFactory.Create();
         public frm_Login()
         {
             InitializeComponent();
@@ -24,7 +24,23 @@ namespace Otomasyon
         {
             try
             {
-                Fonksiyonlar.TBL_KULLANICILAR girisKullanici = db.TBL_KULLANICILAR.First(t => t.KULLANICIADI == txt_KullaniciAdi.Text.Trim() && t.SIFRE == txt_Sifre.Text.Trim());
+                string kullaniciAdi = txt_KullaniciAdi.Text.Trim();
+                string sifre = txt_Sifre.Text.Trim();
+
+                Fonksiyonlar.TBL_KULLANICILAR girisKullanici = db.TBL_KULLANICILAR
+                    .First(t => t.KULLANICIADI == kullaniciAdi);
+
+                if (!Fonksiyonlar.PasswordHelper.VerifyPassword(sifre, girisKullanici.SIFRE))
+                {
+                    Fonksiyonlar.Mesajlar.MesajGoster("Kullanıcı adı ya da şifre geçersiz.");
+                    return;
+                }
+
+                if (Fonksiyonlar.PasswordHelper.ShouldMigrate(girisKullanici.SIFRE))
+                {
+                    girisKullanici.SIFRE = Fonksiyonlar.PasswordHelper.HashPassword(sifre);
+                }
+
                 girisKullanici.LASTLOGIN = DateTime.Now;
                 db.SubmitChanges();
                 this.Hide();
@@ -32,7 +48,7 @@ namespace Otomasyon
                 form.Show();
 
             }
-            catch (Exception err)
+            catch (Exception)
             {
                 Fonksiyonlar.Mesajlar.MesajGoster("Kullanıcı adı ya da şifre geçersiz.");
             }

@@ -13,7 +13,7 @@ namespace Otomasyon.StokModul
 {
     public partial class frm_StokListesi : DevExpress.XtraEditors.XtraForm
     {
-        Fonksiyonlar.StokDatabaseDataContext db = new Fonksiyonlar.StokDatabaseDataContext();
+        Fonksiyonlar.StokDatabaseDataContext db = Fonksiyonlar.DbContextFactory.Create();
         public bool secim = false;
         public frm_StokListesi()
         {

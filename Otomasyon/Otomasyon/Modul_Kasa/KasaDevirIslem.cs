@@ -13,7 +13,7 @@ namespace Otomasyon.KasaModul
 {
     public partial class frm_KasaDevirIslem : DevExpress.XtraEditors.XtraForm
     {
-        Fonksiyonlar.StokDatabaseDataContext db = new Fonksiyonlar.StokDatabaseDataContext();
+        Fonksiyonlar.StokDatabaseDataContext db = Fonksiyonlar.DbContextFactory.Create();
         Fonksiyonlar.FormYonetici formRouter = new Fonksiyonlar.FormYonetici();
         public bool secim = false;
         int KasaID = -1;
